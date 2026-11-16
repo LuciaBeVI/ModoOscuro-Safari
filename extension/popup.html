@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modo Oscuro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Modo oscuro</h1>
+    <p id="status" class="status">Comprobando…</p>
+  </header>
+
+  <section>
+    <h2>Cuándo oscurecer</h2>
+    <label class="opt"><input type="radio" name="mode" value="auto"> <span><b>Automático</b><small>Cuando el Mac está en modo oscuro</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="on"> <span><b>Siempre</b><small>Aunque el Mac esté en modo claro</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="off"> <span><b>Nunca</b><small>Extensión apagada</small></span></label>
+  </section>
+
+  <section>
+    <h2 id="siteTitle">Este sitio</h2>
+    <select id="site">
+      <option value="">Según el ajuste general</option>
+      <option value="on">Siempre oscuro aquí</option>
+      <option value="off">Nunca oscuro aquí</option>
+    </select>
+  </section>
+
+  <section>
+    <h2>Aspecto</h2>
+    <label class="row">Oscuridad
+      <input id="base" type="range" min="10" max="34" step="1">
+      <output id="baseOut"></output>
+    </label>
+    <label class="check"><input id="dim" type="checkbox"> Atenuar imágenes y videos</label>
+    <label class="check"><input id="smart" type="checkbox"> Invertir logos oscuros y diagramas sobre blanco</label>
+  </section>
+
+  <footer>Los cambios se aplican al instante en las pestañas abiertas.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Página ya oscura</title>
+<script src="../../extension/color.js"></script>
+<script src="harness.js"></script>
+<script src="../../extension/engine.js"></script>
+<style>
+  body { margin: 0; background: #0d1117; color: #e6edf3; font: 15px/1.5 -apple-system, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 14px; margin: 10px 0; }
+  a { color: #58a6ff; } .btn { background: #238636; color: #fff; border: 0; padding: 7px 14px; border-radius: 6px; }
+  .light-card { background: #f6f8fa; color: #24292f; padding: 10px; border-radius: 8px; }
+</style>
+</head>
+<body><main>
+  <h1>Esta página ya es oscura</h1>
+  <div class="card">Tarjeta oscura con <a href="#">enlace</a>. La extensión no debe tocar nada aquí.</div>
+  <button class="btn">Botón verde</button>
+  <div class="light-card" style="margin-top:12px">Tarjeta clara intencional (debe conservarse porque la página ya es oscura).</div>
+</main></body>
+</html>

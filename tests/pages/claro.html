@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Página de prueba clara</title>
+<script src="../../extension/color.js"></script>
+<script src="harness.js"></script>
+<script src="../../extension/engine.js"></script>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f8fa; --text: #24292f; --muted: #57606a; --border: #d0d7de;
+    --primary: #0969da; --accent-bg: hsl(212 92% 95%); --danger: rgb(207 34 46);
+    --shadow: 0 1px 3px rgba(27, 31, 36, .12), 0 8px 24px rgba(66, 74, 83, .12);
+    --grad: linear-gradient(135deg, #e0f2fe 0%, #ffffff 60%);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); }
+  nav { background: #0d2b45; color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+  nav a { color: #cfe3ff; text-decoration: none; } nav a:hover { color: #fff; background: rgba(255,255,255,.12); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px; }
+  h1, h2 { color: #111; } h2 { border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-top: 32px; }
+  .hero { background: var(--grad); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+  .hero p { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; box-shadow: var(--shadow); }
+  .card:hover { background: #eaeef2; border-color: #afb8c1; }
+  .btn { display: inline-block; padding: 7px 14px; border-radius: 6px; border: 1px solid transparent; font: inherit; cursor: pointer; text-decoration: none; }
+  .btn-primary { background: var(--primary); color: #fff; } .btn-primary:hover { background: #0550ae; }
+  .btn-success { background: #1a7f37; color: #fff; } .btn-warn { background: #ffc107; color: #212529; }
+  .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); } .btn-outline:hover { background: var(--accent-bg); }
+  .btn-light { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+  .alert { padding: 10px 14px; border-radius: 8px; border: 1px solid; margin: 8px 0; }
+  .a-ok { background: #d4edda; color: #155724; border-color: #c3e6cb; } .a-err { background: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+  .a-warn { background: #fff3cd; color: #856404; border-color: #ffeeba; } .a-info { background: #d1ecf1; color: #0c5460; border-color: #bee5eb; }
+  .badge { background: #e9ecef; color: #495057; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+  .badge.b1 { background: lightblue; color: navy; } .badge.b2 { background: gold; color: #333; } .badge.b3 { background: #fee2e2; color: #991b1b; }
+  table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--surface); } tr:nth-child(even) td { background: #fafbfc; }
+  pre, code { background: #f6f8fa; color: #1f2328; border-radius: 6px; } pre { padding: 12px; overflow: auto; border: 1px solid var(--border); }
+  code { padding: 1px 5px; font-size: 13px; color: #cf222e; } blockquote { margin: 12px 0; padding: 4px 14px; border-left: 4px solid #8c959f; color: #57606a; background: #f6f8fa; }
+  input, select, textarea { font: inherit; padding: 6px 8px; border: 1px solid #8c959f; border-radius: 6px; background: #fff; color: #1f2328; }
+  input::placeholder { color: #6e7781; } input:focus { outline: 2px solid #0969da; }
+  a { color: #0969da; } a:visited { color: #8250df; } mark { background: #fff8c5; color: #1f2328; } kbd { background: #eaeef2; border: 1px solid #d0d7de; border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; }
+  .overlay-demo { position: relative; height: 90px; border-radius: 10px; color: #111; padding: 12px;
+    background-image: linear-gradient(90deg, #fde68a, #fbcfe8, #bfdbfe); }
+  .photo { height: 90px; border-radius: 10px; padding: 12px; color: #111; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='90'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23fef3c7'/><stop offset='1' stop-color='%23a7f3d0'/></linearGradient></defs><rect width='400' height='90' fill='url(%23g)'/></svg>") center/cover; }
+  .pulse { animation: pulse 2s infinite; } @keyframes pulse { from { background-color: #fff7ed; } to { background-color: #ffedd5; } }
+  @media (max-width: 600px) { .card { background: #ffe4e6; } }
+  @supports (display: grid) { .sup { background: #ecfccb; color: #365314; padding: 6px 10px; border-radius: 6px; } }
+  @layer base { .layered { background: #fef9c3; color: #713f12; padding: 6px 10px; border-radius: 6px; } }
+  .tw { background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1)); color: rgb(17 24 39 / var(--tw-text-opacity, 1)); padding: 6px 10px; border-radius: 6px; }
+  .sh-border { box-shadow: 0 0 0 1px #d0d7de; padding: 8px 12px; border-radius: 6px; }
+  .var-short { background: var(--surface); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  .imgs { display: flex; gap: 16px; align-items: center; }
+  .imgs img { background: transparent; }
+</style>
+</head>
+<body>
+<nav><strong>MiSitio</strong><a href="#">Inicio</a><a href="#">Productos</a><a href="#">Contacto</a></nav>
+<main>
+  <section class="hero">
+    <h1>Una página clara con muchas variaciones</h1>
+    <p>Texto atenuado sobre un degradado de azul claro a blanco. Enlace normal: <a href="#">leer más</a> y visitado: <a href="https://example.com/visited-test">ejemplo</a>.</p>
+    <div class="row"><button class="btn btn-primary">Principal</button><button class="btn btn-success">Éxito</button><button class="btn btn-warn">Aviso</button>
+      <button class="btn btn-outline">Contorno</button><button class="btn btn-light">Claro</button></div>
+  </section>
+
+  <h2>Tarjetas, insignias y avisos</h2>
+  <div class="grid"><div class="card"><b>Tarjeta uno</b><p>Contenido con <code>código en línea</code> y <mark>resaltado</mark>.</p></div>
+    <div class="card"><b>Tarjeta dos</b><p>Pulsa <kbd>⌘</kbd> + <kbd>K</kbd>.</p></div>
+    <div class="card pulse"><b>Animada</b><p>Fondo con @keyframes.</p></div></div>
+  <p><span class="badge">gris</span> <span class="badge b1">lightblue/navy</span> <span class="badge b2">gold</span> <span class="badge b3">rojo suave</span></p>
+  <div class="alert a-ok">Éxito: operación completada.</div><div class="alert a-err">Error: algo salió mal.</div>
+  <div class="alert a-warn">Aviso: revisa los datos.</div><div class="alert a-info">Info: hay una novedad.</div>
+
+  <h2>Formularios y tabla</h2>
+  <div class="row"><input placeholder="Buscar…"><select><option>Opción A</option><option>Opción B</option></select><textarea rows="2" placeholder="Comentario"></textarea>
+    <label><input type="checkbox" checked> Acepto</label></div>
+  <table><tr><th>Producto</th><th>Precio</th><th>Estado</th></tr><tr><td>Teclado</td><td>$45</td><td>En stock</td></tr>
+    <tr><td>Monitor</td><td>$210</td><td>Agotado</td></tr><tr><td>Ratón</td><td>$19</td><td>En stock</td></tr></table>
+  <pre>function saludar(nombre) {
+  return `Hola, ${nombre}`;
+}</pre>
+  <blockquote>Una cita con borde gris y fondo suave.</blockquote>
+
+  <h2>CSS avanzado</h2>
+  <div class="row"><span class="sup">@supports</span><span class="layered">@layer</span><span class="tw">Tailwind: rgb con alfa en variable</span>
+    <span class="sh-border">Borde hecho con box-shadow</span><span class="var-short">border/background con var()</span></div>
+  <div class="overlay-demo">Texto oscuro sobre degradado pastel (fondo desconocido).</div>
+  <br><div class="photo">Texto oscuro sobre imagen de fondo clara.</div>
+
+  <h2>Estilos en línea, atributos antiguos y SVG</h2>
+  <div class="row">
+    <div style="background:#fff3cd;color:#664d03;padding:8px 12px;border-radius:6px;border:1px solid #ffecb5">En línea: amarillo</div>
+    <div style="background:linear-gradient(90deg,#fff,#e5e7eb);padding:8px 12px;border-radius:6px;color:#111">En línea: degradado</div>
+    <div style="--c:#ffffff;background:var(--c);color:#222;padding:8px 12px;border:1px solid #ccc;border-radius:6px">En línea: variable</div>
+    <font color="#cc0000">font color rojo</font>
+    <table bgcolor="#eeeeee" border="1"><tr><td bgcolor="#ffffcc">bgcolor antiguo</td></tr></table>
+  </div>
+  <div class="row">
+    <svg width="40" height="40" viewBox="0 0 24 24"><path fill="#000" d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+    <svg width="40" height="40" viewBox="0 0 24 24" style="fill:currentColor;color:#333"><circle cx="12" cy="12" r="9"/></svg>
+    <svg width="120" height="40" viewBox="0 0 120 40"><rect width="120" height="40" fill="#e5e7eb"/><text x="8" y="26" fill="#111" font-size="16">SVG texto</text></svg>
+    <button class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#fff" d="M3 12l6 6L21 6"/></svg> Icono blanco sobre azul</button>
+  </div>
+
+  <h2>Imágenes</h2>
+  <div class="imgs">
+    <img alt="logo oscuro" width="150" height="50" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='50'><text x='4' y='34' font-family='Arial' font-weight='bold' font-size='28' fill='%23222222'>LOGO</text><circle cx='130' cy='25' r='14' fill='%23111111'/></svg>">
+    <img alt="diagrama" width="170" height="90" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='90'><rect width='170' height='90' fill='white'/><rect x='10' y='20' width='50' height='30' fill='none' stroke='black' stroke-width='2'/><rect x='100' y='20' width='50' height='30' fill='none' stroke='black' stroke-width='2'/><line x1='60' y1='35' x2='100' y2='35' stroke='black' stroke-width='2'/><text x='16' y='40' font-size='11' fill='black'>Entrada</text><text x='108' y='40' font-size='11' fill='black'>Salida</text></svg>">
+    <img alt="foto" width="170" height="90" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='90'><defs><linearGradient id='p' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%23f97316'/><stop offset='.5' stop-color='%23ec4899'/><stop offset='1' stop-color='%236366f1'/></linearGradient></defs><rect width='170' height='90' fill='url(%23p)'/></svg>">
+  </div>
+
+  <h2>Shadow DOM, iframe y contenido dinámico</h2>
+  <div class="row"><div id="host"></div><iframe id="frame" style="width:260px;height:90px;border:1px solid #ccc" srcdoc="<body style='background:#fff;color:#222;font:14px sans-serif'>Contenido de un iframe claro<br><a href='#'>enlace</a></body>"></iframe></div>
+  <div id="dinamico" class="row"><em>El contenido dinámico aparece en 1.5 s…</em></div>
+</main>
+<script>
+  const host = document.getElementById('host');
+  const sr = host.attachShadow({ mode: 'open' });
+  sr.innerHTML = '<style>.box{background:#f0fdf4;color:#14532d;border:1px solid #86efac;padding:8px 12px;border-radius:6px;font:14px sans-serif}</style><div class="box">Dentro de Shadow DOM</div>';
+  setTimeout(() => {
+    const st = document.createElement('style');
+    st.textContent = '.nuevo{background:#fdf2f8;color:#831843;border:1px solid #fbcfe8;padding:8px 12px;border-radius:6px}';
+    document.head.appendChild(st);
+    const d = document.getElementById('dinamico');
+    d.innerHTML = '<div class="nuevo">Nuevo bloque con hoja agregada después</div><div style="background:#ecfeff;color:#164e63;padding:8px 12px;border-radius:6px">Nuevo bloque con estilo en línea</div>';
+  }, 1500);
+</script>
+</body>
+</html>

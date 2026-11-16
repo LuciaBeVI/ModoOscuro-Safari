@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pruebas de netguard</title>
+<pre id="o"></pre>
+<script>window.print = s => { document.getElementById('o').textContent += s + '\n'; };</script>
+<script src="../../extension/netguard.js"></script>
+<script>window.onerror = m => { document.getElementById('o').textContent += 'ERROR: ' + m + '\n'; };</script>
+<script src="../netguard-test.js"></script>
