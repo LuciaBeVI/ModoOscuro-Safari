@@ -19,6 +19,47 @@ function render() {
   $('smart').checked = !!settings.smartImages;
 }
 
+// ---------------------------------------------------------------- avisos de intentos bloqueados
+
+let alerts = [];
+
+function saveAlerts() { return api.storage.local.set({ alerts }); }
+
+function renderAlerts() {
+  const box = $('alerts');
+  box.hidden = alerts.length === 0;
+  const ul = $('alertList');
+  ul.textContent = '';
+  for (const a of alerts) {
+    const li = document.createElement('li');
+    li.textContent = `${a.page} pidió llegar a «${a.target}» (red local)`;       // textContent: nada del contenido se interpreta como HTML
+    const small = document.createElement('small');
+    small.textContent = `${a.n} ${a.n === 1 ? 'vez' : 'veces'} · ${new Date(a.t).toLocaleString()}${a.seen ? '' : ' · nuevo'}`;
+    li.appendChild(small);
+    if (a.page && a.page !== '?') {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'No usar la extensión en ese sitio';
+      b.addEventListener('click', () => {
+        settings.sites[a.page] = 'off';
+        save();
+        b.textContent = 'Listo: desactivada en ese sitio';
+        b.disabled = true;
+      });
+      li.appendChild(b);
+    }
+    ul.appendChild(li);
+  }
+}
+
+async function loadAlerts() {
+  const r = await api.storage.local.get('alerts');
+  alerts = Array.isArray(r.alerts) ? r.alerts : [];
+  renderAlerts();
+  $('ackAlerts').addEventListener('click', () => { alerts.forEach(a => { a.seen = true; }); saveAlerts(); renderAlerts(); });
+  $('clearAlerts').addEventListener('click', () => { alerts = []; saveAlerts(); renderAlerts(); });
+}
+
 async function status(tab) {
   const el = $('status');
   try {
@@ -44,6 +85,7 @@ async function init() {
     status(tab);
   } else { $('site').disabled = true; $('status').textContent = 'No disponible en esta página.'; }
   render();
+  loadAlerts();
 
   document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => { settings.mode = r.value; save(); }));
   $('site').addEventListener('change', () => {

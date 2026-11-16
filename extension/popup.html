@@ -12,6 +12,16 @@
     <p id="status" class="status">Comprobando…</p>
   </header>
 
+  <section id="alerts" class="alerts" hidden>
+    <h2>⚠ Intentos bloqueados</h2>
+    <p class="alerts-help">Una página intentó usar la extensión para llegar a tu red local (router, impresoras, servicios internos). No lo logró. Si no la esperabas, desconfía de ella.</p>
+    <ul id="alertList"></ul>
+    <div class="alerts-actions">
+      <button id="ackAlerts" type="button">Entendido</button>
+      <button id="clearAlerts" type="button">Borrar historial</button>
+    </div>
+  </section>
+
   <section>
     <h2>Cuándo oscurecer</h2>
     <label class="opt"><input type="radio" name="mode" value="auto"> <span><b>Automático</b><small>Cuando el Mac está en modo oscuro</small></span></label>

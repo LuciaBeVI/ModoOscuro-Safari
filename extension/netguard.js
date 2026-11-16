@@ -29,19 +29,25 @@
     return false;
   }
 
-  /** `target`: URL que se quiere pedir. `senderUrl`: URL de la página (o marco) que la solicita. */
-  function allowedTarget(target, senderUrl) {
+  /**
+   * `target`: URL que se quiere pedir. `senderUrl`: URL de la página (o marco) que la solicita.
+   * Devuelve { ok: true } o { ok: false, reason } con reason = 'invalida' | 'esquema' | 'credenciales' | 'red-privada'.
+   * Solo 'red-privada' es un intento sospechoso (una página pidiendo llegar a tu red local).
+   */
+  function explain(target, senderUrl) {
     let t;
-    try { t = new URL(target); } catch (e) { return false; }
-    if (t.protocol !== 'http:' && t.protocol !== 'https:') return false;
-    if (t.username || t.password) return false;
+    try { t = new URL(target); } catch (e) { return { ok: false, reason: 'invalida' }; }
+    if (t.protocol !== 'http:' && t.protocol !== 'https:') return { ok: false, reason: 'esquema' };
+    if (t.username || t.password) return { ok: false, reason: 'credenciales' };
     if (isPrivateHost(t.hostname)) {
       let s = null;
       try { s = new URL(senderUrl); } catch (e) { /* sin remitente válido */ }
-      return !!s && s.hostname === t.hostname;
+      return s && s.hostname === t.hostname ? { ok: true } : { ok: false, reason: 'red-privada' };
     }
-    return true;
+    return { ok: true };
   }
 
-  global.NetGuard = { isPrivateHost, allowedTarget };
+  function allowedTarget(target, senderUrl) { return explain(target, senderUrl).ok; }
+
+  global.NetGuard = { isPrivateHost, allowedTarget, explain };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

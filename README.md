@@ -29,6 +29,7 @@ Si una página **ya es oscura**, no se toca.
 - El script de fondo **solo** descarga CSS e imágenes que la propia página ya pide, sin cookies ni referer, con tiempo límite y tope de tamaño, y comprobando el tipo de contenido (`text/css` o `image/*`).
 - **No se conecta a redes privadas o locales por encargo de una página** (localhost, 10/8, 172.16/12, 192.168/16, 169.254/16, IPv6 local, nombres `.local`, IPs disfrazadas…), ni sigue redirecciones hacia ellas: así una página maliciosa no puede usar la extensión para explorar tu red (`extension/netguard.js`, probado en `tests/netguard-test.js`).
 - Limitación: un nombre público que resuelva a una IP privada (DNS rebinding) no se puede detectar desde JavaScript.
+- **Avisos de intentos bloqueados:** si una página intenta que la extensión llegue a tu red local (también por redirección), se bloquea, se anota (hasta 30, agrupados) y el icono muestra un **«!» rojo**; el popup lista la página, el destino, cuántas veces y cuándo, con un botón para no usar la extensión en ese sitio. Un esquema raro o una URL inválida se rechazan sin aviso.
 - Al compilar para Safari conviene firmar con tu Apple ID y quitar el permiso de depuración `get-task-allow` (app y extensión van con sandbox y runtime reforzado).
 
 ## Límites conocidos
@@ -43,6 +44,7 @@ JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc
 $JSC extension/color.js tests/color-test.js        # color y contraste
 python3 -m http.server 8765 --bind 127.0.0.1        # y abre en un navegador:
 #   tests/pages/netguard.html   (control de red; debe decir TODO OK)
+#   tests/pages/alerts.html     (ataque simulado y avisos; tarda ~15 s y debe decir TODO OK)
 #   tests/pages/claro.html?mode=on, bootstrap.html, oscura.html
 ```
 

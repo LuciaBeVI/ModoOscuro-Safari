@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pruebas de avisos de seguridad</title>
+<pre id="o"></pre>
+<script>
+  // API de extensión simulada: guarda el almacenamiento en memoria y captura lo que el script de fondo registra.
+  window.print = s => { document.getElementById('o').textContent += s + '\n'; };
+  window.onerror = m => { document.getElementById('o').textContent += 'ERROR: ' + m + '\n'; };
+  const mem = {};
+  window.__mem = mem;
+  window.browser = {
+    runtime: { id: 'test-ext', onInstalled: { addListener() {} }, onMessage: { addListener: fn => { window.__handler = fn; } } },
+    storage: {
+      local: { get: async k => ({ [k]: mem[k] }), set: async o => { Object.assign(mem, o); } },
+      onChanged: { addListener: fn => { window.__onChanged = fn; } }
+    },
+    action: { setBadgeText: o => { window.__badge = o.text; }, setBadgeBackgroundColor: () => {} }
+  };
+</script>
+<script src="../../extension/netguard.js"></script>
+<script src="../../extension/background.js"></script>
+<script src="../alerts-test.js"></script>

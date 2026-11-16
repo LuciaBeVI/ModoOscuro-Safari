@@ -25,5 +25,12 @@ check(!N.allowedTarget('http://192.168.1.1/a.css', 'http://192.168.1.10/'), 'otr
   .forEach(u => check(!N.allowedTarget(u, 'https://pagina.com/'), 'debería rechazar ' + JSON.stringify(u)));
 check(N.allowedTarget('https://example.com/a.css', ''), 'un destino público se permite aunque falte el remitente');
 
+// Motivo del rechazo: solo 'red-privada' es un intento sospechoso que merece aviso.
+check(N.explain('http://192.168.1.1/a.css', 'https://x.com/').reason === 'red-privada', 'motivo: red-privada');
+check(N.explain('ftp://example.com/a.css', 'https://x.com/').reason === 'esquema', 'motivo: esquema');
+check(N.explain('https://u:p@example.com/', 'https://x.com/').reason === 'credenciales', 'motivo: credenciales');
+check(N.explain('no es una url', 'https://x.com/').reason === 'invalida', 'motivo: invalida');
+check(N.explain('https://example.com/a.css', 'https://x.com/').ok === true, 'público: ok');
+
 print(fails === 0 ? 'TODO OK' : 'FALLOS: ' + fails);
 if (fails) throw new Error('pruebas fallidas');
